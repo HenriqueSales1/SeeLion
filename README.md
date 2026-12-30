@@ -1,5 +1,7 @@
 <img src="assets/icons/seelion.png" alt="" width="84" align="left">
 
+
+
 # SeeLion
 
 **Monitoramento, manutenção e pesquisa para Windows 10 e 11.** Acompanhe o uso do computador, encontre o processo que está consumindo recursos, atualize programas pelo WinGet e revise arquivos antes de liberar espaço.
@@ -18,7 +20,7 @@
 O SeeLion é um aplicativo de área de trabalho em português para **Windows 10 ou 11 de 64 bits (x64)**. A interface usa o [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Se faltar esse componente, o instalador tenta baixá-lo. A aba Aplicativos usa o [WinGet](https://learn.microsoft.com/pt-br/windows/package-manager/winget/).
 
 > [!WARNING]
-> **O instalador faz uma instalação limpa.** Ele desinstala o Sysmon de Henrique Sabino Sales e a instalação anterior do SeeLion. Também apaga o conteúdo da pasta de instalação do SeeLion e redefine as preferências, o atalho de pesquisa e o cache da conta atual. Para manter o Sysmon instalado, use o [executável compilado localmente](#compilar-o-executável) sem rodar o instalador.
+> **O instalador faz uma instalação limpa.** Ele desinstala o Sysmon e a instalação anterior do SeeLion. Também apaga o conteúdo da pasta de instalação do SeeLion e redefine as preferências, o atalho de pesquisa e o cache da conta atual. Para manter o Sysmon instalado, use o [executável compilado localmente](#compilar-o-executável) sem rodar o instalador.
 
 1. Quando houver uma versão pública, baixe `SeeLion-Setup-<versão>.exe` em **Releases** no GitHub. Se estiver usando o código-fonte, veja [como compilar](#desenvolvimento).
 2. Feche o Sysmon e o SeeLion pelo menu da bandeja, ao lado do relógio.
