@@ -1,0 +1,20 @@
+{
+  "productName": "SeeLion Laboratório",
+  "version": "1.0.0",
+  "identifier": "com.henriquesales.seelion.lab",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "pnpm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["../assets/seelion.ico"]
+  }
+}

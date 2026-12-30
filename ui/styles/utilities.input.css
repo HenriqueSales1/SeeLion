@@ -1,0 +1,8 @@
+@import "tailwindcss/utilities.css" source(none);
+@source "../index.html";
+@source "../scripts/*.js";
+@plugin "daisyui" {
+  themes: false;
+  prefix: sl-;
+  include: button, toggle, select, join, input, card, table, checkbox, progress;
+}

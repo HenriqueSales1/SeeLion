@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --locked --all-targets --features distribution -- -D warnings
+      - run: cargo test --workspace --locked --features distribution
+      - run: cargo build --release --locked --features distribution
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seelion
+          path: target/release/seelion.exe
+          if-no-files-found: error

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pesquisa do SeeLion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" id="xp-style" media="not all" href="xp.css">
+  <script defer src="motion.js"></script>
+  <script defer src="xp.js"></script>
+  <script defer src="shortcut.js"></script>
+  <script defer src="search.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main>
+    <div class="search-head">
+      <img src="seelion.png" width="34" height="34" alt="">
+      <input id="query" type="text" role="combobox" aria-label="Pesquisar aplicativos e abas" maxlength="513" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" placeholder="Pesquisar aplicativos e abas" autocomplete="off" spellcheck="false" autofocus>
+      <button id="settings" aria-label="Configurar atalho global" aria-controls="binding" aria-expanded="false" title="Configurar atalho global"><img src="settings.svg" alt=""></button>
+    </div>
+    <div id="results-pane">
+      <div id="matches" role="listbox" aria-label="Resultados"></div>
+      <p id="empty-search" role="status" hidden></p>
+    </div>
+    <form id="binding" hidden>
+      <h1>Atalho global</h1>
+      <p>Abra a pesquisa mesmo com o SeeLion na bandeja.</p>
+      <div class="combination">
+        <button type="button" id="capture-key" aria-pressed="false">Gravar atalho</button>
+        <button type="button" id="include-win" aria-pressed="false" title="Incluir a tecla Windows na combinação" hidden>Incluir Win</button>
+      </div>
+      <label class="win-space-option">
+        <input type="checkbox" id="win-space">
+        <span>Usar Win + Espaço no lugar da troca de idioma enquanto o SeeLion estiver aberto</span>
+      </label>
+      <div class="actions">
+        <button type="submit" id="save">Salvar atalho</button>
+        <button type="button" id="disable">Desativar</button>
+        <button type="button" id="back">Voltar</button>
+      </div>
+      <p role="alert" id="error"></p>
+    </form>
+    <footer>
+      <span id="hint" role="status">Carregando aplicativos…</span>
+      <button id="retry-search" hidden>Tentar novamente</button>
+      <button id="shortcut" title="Alterar atalho global">Configurar atalho</button>
+    </footer>
+  </main>
+</body>
+</html>

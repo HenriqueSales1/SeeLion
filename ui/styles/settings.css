@@ -1,0 +1,124 @@
+#settings-page {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#settings { margin-top: auto; }
+#settings.has-update { text-decoration: underline; }
+#settings.has-update:not([aria-current]) { background: var(--selected); }
+.preferences {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  background: var(--surface);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(15px, 2.5vh, 26px) var(--panel-pad) 6px;
+}
+.preferences h2 { margin-bottom: 4px; letter-spacing: -.02em; }
+.setting-row, .version-actions, #shortcut-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.setting-row { justify-content: space-between; min-height: 58px; padding: 10px 0; }
+label.setting-row { cursor: pointer; }
+.setting-row + .setting-row { border-top: var(--hairline) solid var(--line); }
+.preferences p { font-size: var(--meta-size); margin-top: 3px; }
+.preferences p[role=alert]:not(:empty), #motion-note, #battery-note { padding-bottom: 10px; }
+.preferences p[role=alert] { color: var(--accent); }
+#release-version, #current-shortcut { font: 500 var(--meta-size) var(--mono); }
+#shortcut-controls { margin: 0; padding: 0; border: none; min-width: 0; gap: 8px; }
+#settings-page .sl-btn, #settings-page .sl-select {
+  font: 500 var(--body-size) var(--sans);
+  height: 36px;
+  min-height: 36px;
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  padding-inline: 13px;
+  border: var(--hairline) solid var(--control-edge);
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+#settings-page .sl-select { appearance: auto; width: auto; padding-inline: 9px; }
+#settings-page option { background: var(--card); }
+#settings-page .sl-btn:hover:enabled, #settings-page .sl-select:hover { background: var(--soft); }
+#settings-page .sl-btn-primary:enabled { background: var(--action); color: var(--on-action); border-color: transparent; }
+#settings-page .sl-btn-primary:enabled:hover { background: var(--action-hover); }
+#settings-page .sl-btn:disabled { background: var(--hover); color: var(--muted); border-color: var(--line); cursor: default; }
+#settings-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#settings-page .sl-toggle { cursor: pointer; color: var(--muted); margin: 0; }
+#settings-page .sl-toggle:checked { color: var(--action); background-color: var(--action); }
+#settings-page .sl-toggle:checked::before { background: var(--on-action); }
+#settings-page .sl-toggle:disabled { cursor: default; opacity: .75; }
+#release-check img, #winget-check img { width: 16px; height: 16px; }
+@media (max-height: 680px) {
+  .setting-row { padding: 8px 0; min-height: 52px; }
+  .preferences { padding-top: 12px; }
+}
+#save-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  background: var(--card);
+  border-radius: var(--radius-overlay);
+  padding: 8px 14px;
+  margin-bottom: var(--gutter);
+  font-size: var(--meta-size);
+}
+#retry-save { color: var(--accent); flex: none; padding: 6px; text-decoration: underline; }
+
+#shortcut-controls:has(#capture-key[aria-pressed="true"]) :is(#save-key, #disable-key) { display: none; }
+#settings-page #include-win[aria-pressed="true"] { background: var(--selected); color: var(--accent); }
+
+#update-notice {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: var(--text);
+  background: transparent;
+  max-width: calc(100vw - var(--rail) - 32px);
+}
+#update-notice:popover-open { display: flex; align-items: center; gap: 12px; }
+#update-notice > img { display: none; }
+.update-bubble {
+  position: relative;
+  background: var(--card);
+  border: var(--hairline) solid var(--control-edge);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: 0 5px 18px #00172330;
+}
+.update-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: clamp(12px, var(--pointer, 50%), calc(100% - 12px));
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: inherit;
+  border-width: 0 0 1px 1px;
+  transform: translateY(-50%) rotate(45deg);
+}
+#update-title { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.update-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.update-buttons .sl-btn { min-height: 32px; padding-inline: 10px; }
+:root:not(.xp) #update-view { color: var(--on-action); background: var(--action); }
+:root:not(.xp) #update-view:hover { background: var(--action-hover); }
+:root:not(.xp) #update-later { border: 1px solid var(--divider); }
+#settings.has-update { position: relative; }
+#settings.has-update::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
